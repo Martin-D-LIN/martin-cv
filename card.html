@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>林宥杰 Martin Lin｜商務名片</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#141c2f; --navy2:#1d2842; --cream:#f7f0e3; --gold:#d8a24a; --tan:#c9a37a; --ink:#141c2f; --muted:#6b7389;
+    --mm: 4.2px; /* screen scale: 1mm */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#e9e4da;font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);
+       min-height:100vh;display:flex;flex-direction:column;align-items:center;gap:28px;padding:40px 16px}
+  h1{font-size:15px;font-weight:500;color:#555;letter-spacing:.08em}
+  .row{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+  .card{width:calc(90 * var(--mm));height:calc(54 * var(--mm));border-radius:calc(2.5*var(--mm));
+        position:relative;overflow:hidden;box-shadow:0 18px 40px rgba(20,28,47,.25),0 2px 6px rgba(20,28,47,.15)}
+  .pix{font-family:"Press Start 2P",monospace}
+
+  /* ---------- FRONT ---------- */
+  .front{background:var(--navy);color:var(--cream)}
+  .front::before{content:"";position:absolute;inset:0;
+     background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+     background-size:calc(3*var(--mm)) calc(3*var(--mm))}
+  .front .stage{position:absolute;left:0;bottom:0;width:44%;height:100%;
+     background:linear-gradient(180deg,transparent 62%,var(--navy2) 62%)}
+  .front .stage::after{content:"";position:absolute;left:0;right:0;top:62%;height:calc(.8*var(--mm));background:var(--gold)}
+  .front .avatar{position:absolute;left:calc(3*var(--mm));bottom:calc(6*var(--mm));height:78%;image-rendering:pixelated;z-index:2}
+  .front .info{position:absolute;right:calc(6*var(--mm));top:calc(8*var(--mm));text-align:right;z-index:2}
+  .front .tag{font-size:calc(1.6*var(--mm));color:var(--gold);letter-spacing:.1em}
+  .front .name{font-size:calc(7.4*var(--mm));font-weight:900;letter-spacing:.12em;margin-top:calc(2.4*var(--mm));line-height:1}
+  .front .en{font-size:calc(2.2*var(--mm));margin-top:calc(2.4*var(--mm));letter-spacing:.14em;color:var(--tan)}
+  .front .title{margin-top:calc(4.5*var(--mm));font-size:calc(2.35*var(--mm));line-height:1.75;color:#d9dcea}
+  .front .title b{color:var(--cream);font-weight:700}
+  .front .brand{position:absolute;right:calc(6*var(--mm));bottom:calc(5*var(--mm));display:flex;align-items:center;gap:calc(1.6*var(--mm));z-index:2}
+  .front .brand .bar{width:calc(6*var(--mm));height:calc(.6*var(--mm));background:var(--gold)}
+  .front .brand span{font-size:calc(2.4*var(--mm));font-weight:700;letter-spacing:.3em}
+
+  /* ---------- BACK ---------- */
+  .back{background:var(--cream)}
+  .back .top{position:absolute;left:0;right:0;top:0;height:calc(2.2*var(--mm));
+     background:repeating-linear-gradient(90deg,var(--navy) 0 calc(2.2*var(--mm)),var(--gold) calc(2.2*var(--mm)) calc(4.4*var(--mm)))}
+  .back .left{position:absolute;left:calc(6*var(--mm));top:calc(6.5*var(--mm));right:calc(30*var(--mm))}
+  .back .hd{display:flex;align-items:baseline;gap:calc(2*var(--mm))}
+  .back .hd b{font-size:calc(4*var(--mm));font-weight:900;letter-spacing:.1em}
+  .back .hd span{font-size:calc(1.9*var(--mm));color:var(--muted);letter-spacing:.12em}
+  .back .skills{margin-top:calc(2.6*var(--mm));display:flex;flex-wrap:wrap;gap:calc(1*var(--mm))}
+  .back .skills i{font-style:normal;font-size:calc(1.75*var(--mm));padding:calc(.5*var(--mm)) calc(1.4*var(--mm));
+      background:var(--navy);color:var(--cream);border-radius:calc(.5*var(--mm))}
+  .back ul{list-style:none;margin-top:calc(2.6*var(--mm));display:grid;gap:calc(1.1*var(--mm))}
+  .back li{display:flex;align-items:center;gap:calc(1.8*var(--mm));font-size:calc(2.2*var(--mm));font-weight:500}
+  .back li .k{font-family:"Press Start 2P",monospace;font-size:calc(1.3*var(--mm));width:calc(6.5*var(--mm));color:var(--gold)}
+  .back .qr{position:absolute;right:calc(6*var(--mm));top:calc(9*var(--mm));width:calc(20*var(--mm));text-align:center}
+  .back .qr img{width:100%;display:block;border:calc(.6*var(--mm)) solid var(--navy);border-radius:calc(1*var(--mm));background:#fff;padding:calc(.8*var(--mm))}
+  .back .qr p{font-size:calc(1.6*var(--mm));margin-top:calc(1.2*var(--mm));color:var(--muted);letter-spacing:.1em}
+  .back .slogan{position:absolute;left:calc(6*var(--mm));bottom:calc(4.2*var(--mm));font-size:calc(1.9*var(--mm));color:var(--muted);letter-spacing:.08em}
+  .back .slogan b{color:var(--ink)}
+  .back .mini{position:absolute;right:calc(4*var(--mm));bottom:calc(2.4*var(--mm));height:calc(10*var(--mm));image-rendering:pixelated}
+
+  .note{font-size:13px;color:#666;max-width:760px;text-align:center;line-height:1.7}
+  @media print{
+    :root{--mm:1mm}
+    body{background:#fff;padding:0;gap:6mm}
+    h1,.note{display:none}
+    .card{box-shadow:none;border-radius:0;page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<h1>林宥杰 Martin Lin・商務名片（90 × 54 mm）</h1>
+<div class="row">
+  <!-- FRONT -->
+  <section class="card front" id="front">
+    <div class="stage"></div>
+    <img class="avatar" src="assets/pixel/card_avatar.png" alt="馬丁老師像素角色">
+    <div class="info">
+      <div class="tag pix">AI × BUSINESS</div>
+      <div class="name">林宥杰</div>
+      <div class="en pix">MARTIN LIN</div>
+      <div class="title"><b>馬丁學堂 創辦人</b><br>AI 講師｜企業 AI 導入顧問<br>鑫捷瑩實業有限公司 負責人</div>
+    </div>
+    <div class="brand"><div class="bar"></div><span>馬丁學堂</span></div>
+  </section>
+
+  <!-- BACK -->
+  <section class="card back" id="back">
+    <div class="top"></div>
+    <div class="left">
+      <div class="hd"><b>讓 AI 變成你的超能力</b></div>
+      <div class="skills"><i>生成式 AI 企業內訓</i><i>AI 短影音／數字人</i><i>n8n 自動化</i><i>Vibe Coding</i></div>
+      <ul>
+        <li><span class="k">TEL</span>0912-759-259</li>
+        <li><span class="k">MAIL</span>martins52kimo@msn.com</li>
+        <li><span class="k">IG</span>@martin.lin.98</li>
+        <li><span class="k">FB</span>馬丁學堂（粉絲專頁）</li>
+      </ul>
+    </div>
+    <div class="qr"><img src="assets/img/line_qr.png" alt="LINE QR code"><p>掃我加 LINE</p></div>
+    <div class="slogan">政府・大學・企業 AI 課程 <b>超過 40 門</b></div>
+  </section>
+</div>
+<p class="note">按 Ctrl+P 列印時會自動切成實際尺寸 90×54mm（請選「無邊界」）。印刷檔 PNG 在 <code>print/</code> 資料夾。</p>
+</body>
+</html>
