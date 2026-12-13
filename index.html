@@ -419,7 +419,7 @@ aIntro.addEventListener('ended',quiet);
 function stopAll(){document.querySelectorAll('audio').forEach(a=>{a.pause();a.currentTime=0});quiet();}
 btn.onclick=()=>{
   if(!aIntro.paused){stopAll();return;}
-  stopAll(); aIntro.play(); btn.classList.add('playing');
+  stopAll(); aIntro.playbackRate=1.25; aIntro.preservesPitch=true; aIntro.play(); btn.classList.add('playing');
 };
 
 // click the character: greeting
